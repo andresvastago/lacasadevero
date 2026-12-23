@@ -51,9 +51,9 @@ section>div.band:first-of-type,section>.ticker+.band{padding-top:clamp(56px,9vw,
 <body>
 
 <style>
-.review{background:var(--soft);color:var(--ink);border-bottom:1px solid var(--line);font-size:13.5px;padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.review{position:sticky;top:0;z-index:12;background:var(--soft);color:var(--ink);border-bottom:1px solid var(--line);font-size:13.5px;padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
 .review button{font:600 13px Inter,sans-serif;background:var(--bg);color:var(--ink);border:1.5px solid var(--ink);min-height:36px;padding:0 12px;cursor:pointer}
-header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+header{position:sticky;top:var(--rvh,0px);z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);max-width:none}
 .logo{font:600 21px Fraunces,Georgia,serif;text-decoration:none;white-space:nowrap}
 .logo small{display:block;font:500 11.5px Inter,sans-serif;color:var(--mid)}
@@ -83,10 +83,12 @@ nav.main a.on{border-color:var(--ink)}
 .cm-pin b{background:#111;color:#FEFF62}
 #cmPanel .btn:not(.o){background:#FEFF62;color:#111;border-color:#111}
 #cmPanel{border-left:6px solid #FEFF62}
+[id]{scroll-margin-top:calc(var(--rvh,0px) + 80px)}
+@media(max-width:700px){.review{font-size:12px;padding:6px 12px;gap:4px}.review>span:first-child{flex-basis:100%}.review .rv-txt{display:none}.review .rv-btns{flex-wrap:nowrap!important;overflow-x:auto;gap:6px!important}.review button{min-height:34px;padding:4px 9px;font-size:12px;white-space:nowrap;flex:none}}
 </style>
 <div class="review">
-  <span><b>Boceto 01 · wireframe para revisión</b> · Sin color ni fotos definitivas. ◆ = dato o texto creado por Vástago, a validar con La Casa de Vero.</span>
-  <span style="display:flex;gap:8px;flex-wrap:wrap"><button id="cmBtn" type="button" aria-pressed="false">Comentar secciones</button><button id="cmAll" type="button">Ver comentarios (<span id="cmCount">0</span>)</button><button id="noteBtn" type="button">Ocultar notas del boceto</button></span>
+  <span><b>Boceto 01 · wireframe para revisión</b><span class="rv-txt"> · Sin color ni fotos definitivas. ◆ = dato o texto creado por Vástago, a validar con La Casa de Vero.</span></span>
+  <span class="rv-btns" style="display:flex;gap:8px;flex-wrap:wrap"><button id="cmBtn" type="button" aria-pressed="false">Comentar secciones</button><button id="cmAll" type="button">Ver comentarios (<span id="cmCount">0</span>)</button><button id="noteBtn" type="button">Ocultar notas del boceto</button></span>
 </div>
 <a href="#" class="skip" onclick="document.getElementById('app').focus();return false;" style="position:absolute;left:-9999px;top:0;background:#111;color:#fff;padding:10px 14px;z-index:99" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Saltar al contenido</a>
 <header>
@@ -611,7 +613,7 @@ label.chk input{width:22px;min-height:22px;margin:2px 0 0;flex:none}
 .stops time{font-weight:600;font-size:14px;color:var(--mid)}
 .two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 @media(max-width:860px){.two{grid-template-columns:1fr}}
-.box{border:1.5px solid var(--ink);padding:20px;position:sticky;top:90px}
+.box{border:1.5px solid var(--ink);padding:20px;position:sticky;top:calc(var(--rvh,0px) + 90px)}
 @media(max-width:860px){.box{position:static}}
 .qty{display:flex;align-items:center;gap:8px;margin-top:6px}
 .qty button{width:46px;height:46px;font-size:20px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
@@ -839,7 +841,7 @@ label.chk input{width:22px;min-height:22px;margin:2px 0 0;flex:none}
 .arow .q output{min-width:2ch;text-align:center;font-weight:600}
 .apack label{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);padding:12px;margin-bottom:8px;font-weight:400;cursor:pointer}
 .apack input{width:20px;min-height:20px;margin:2px 0 0}
-.asum{border:1.5px solid var(--ink);padding:20px;position:sticky;top:90px}
+.asum{border:1.5px solid var(--ink);padding:20px;position:sticky;top:calc(var(--rvh,0px) + 90px)}
 @media(max-width:900px){.asum{position:static}}
 .asum p{display:flex;justify-content:space-between;gap:12px;margin:8px 0}
 </style>
@@ -1928,6 +1930,7 @@ document.querySelectorAll("[data-maps]").forEach(a=>a.href=mapsUrl());
 <script>
 /* ---- Comentarios por bloque: solo en este navegador, solo texto ---- */
 (()=>{
+const rv=document.querySelector(".review");const setRv=()=>document.documentElement.style.setProperty("--rvh",(rv&&rv.offsetParent!==null?rv.offsetHeight:0)+"px");setRv();addEventListener("resize",setRv);if(window.ResizeObserver&&rv)new ResizeObserver(setRv).observe(rv);
 const KEY="lcdv-comentarios-v1",NKEY="lcdv-comentarios-nombre",MAX=1000,LIMIT=300;
 const $=q=>document.querySelector(q);
 let store=[];try{store=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(store))store=[]}catch(e){store=[]}
