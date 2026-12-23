@@ -63,9 +63,24 @@ nav.main a.on{border-color:var(--ink)}
 #menuBtn{display:none;margin-left:auto}
 @media(max-width:900px){#menuBtn{display:inline-flex}nav.main{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);flex-direction:column;align-items:flex-start;padding:12px max(5vw,16px) 20px;border-bottom:1px solid var(--line)}nav.main.open{display:flex}nav.main a{font-size:17px}}
 </style>
+<style>
+/* comentarios por bloque */
+.cm-on .band{position:relative;outline:1.5px dashed transparent;outline-offset:-6px}
+.cm-on .band:hover{outline-color:var(--mid)}
+.cm-pin{display:none;position:absolute;top:10px;right:10px;z-index:5;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:600 13px Inter,sans-serif;padding:6px 10px;cursor:pointer;min-height:36px}
+.cm-on .cm-pin{display:inline-flex;gap:6px;align-items:center}
+.cm-pin b{background:var(--ink);color:var(--bg);padding:0 6px;font-size:12px}
+.cm-panel{position:fixed;inset:0 0 0 auto;width:min(440px,100%);background:var(--bg);border-left:1.5px solid var(--ink);z-index:40;padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.cm-panel[hidden]{display:none}
+.cm-item{border-top:1px solid var(--line);padding:12px 0}
+.cm-item p{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.cm-shade{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:39}
+.cm-shade[hidden]{display:none}
+.clean .cm-pin{display:none}
+</style>
 <div class="review">
   <span><b>Boceto 01 · wireframe para revisión</b> · Sin color ni fotos definitivas. ◆ = dato o texto creado por Vástago, a validar con La Casa de Vero.</span>
-  <button id="noteBtn" type="button">Ocultar notas del boceto</button>
+  <span style="display:flex;gap:8px;flex-wrap:wrap"><button id="cmBtn" type="button" aria-pressed="false">Comentar secciones</button><button id="cmAll" type="button">Ver comentarios (<span id="cmCount">0</span>)</button><button id="noteBtn" type="button">Ocultar notas del boceto</button></span>
 </div>
 <a href="#" class="skip" onclick="document.getElementById('app').focus();return false;" style="position:absolute;left:-9999px;top:0;background:#111;color:#fff;padding:10px 14px;z-index:99" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Saltar al contenido</a>
 <header>
@@ -1506,25 +1521,31 @@ label.chk input{width:22px;min-height:22px;margin:2px 0 0;flex:none}
     <h2>3. Para qué los usamos</h2>
     <ul><li>Gestionar reservas, cotizaciones, contratos y facturación.</li><li>Preparar su experiencia de forma segura.</li><li>Contactarle sobre su reserva o evento.</li><li>Enviar información de menús, rutas y eventos, si lo autoriza.</li><li>Cumplir obligaciones legales, tributarias y del Registro Nacional de Turismo.</li></ul>
     <h2>4. Datos sensibles y de menores</h2>
+    <p class="muted" style="font-size:13px">Ley 1581 de 2012, artículos 5, 6 y 7; Decreto 1074 de 2015, artículo 2.2.2.25.2.9.</p>
     <p>Usted no está obligado a entregar datos sensibles. Los de salud se usan solo para la finalidad indicada y se eliminan después de la experiencia. Los datos de niños, niñas y adolescentes se tratan con autorización de su representante legal y respetando su interés superior.</p>
     <h2>5. Sus derechos</h2>
+    <p class="muted" style="font-size:13px">Ley 1581 de 2012, artículo 8.</p>
     <ul><li>Conocer, actualizar y rectificar sus datos.</li><li>Pedir prueba de la autorización que nos dio.</li><li>Saber qué uso les damos.</li><li>Presentar quejas ante la Superintendencia de Industria y Comercio.</li><li>Revocar la autorización o pedir que los suprimamos, cuando no exista un deber legal de conservarlos.</li><li>Acceder gratis a sus datos.</li></ul>
     <h2>6. Cómo ejercerlos</h2>
     <p>Escriba a ______ con su nombre, documento, su solicitud y un medio de respuesta.</p>
     <ul><li><b>Consultas:</b> respondemos en máximo 10 días hábiles, prorrogables 5 días más avisándole antes.</li><li><b>Reclamos</b> (corrección, actualización o supresión): máximo 15 días hábiles, prorrogables 8 días más avisándole antes.</li></ul>
     <p>Área responsable: ______ (persona o cargo).</p>
+    <p class="muted" style="font-size:13px">Ley 1581 de 2012, artículos 14 y 15. Antes de acudir a la Superintendencia de Industria y Comercio, debe agotar el trámite de consulta o reclamo ante nosotros (artículo 16).</p>
     <h2>7. Quién más los ve</h2>
     <p>Usamos herramientas de terceros que pueden guardar datos fuera de Colombia: WhatsApp (Meta), Google Workspace y, cuando se active, la pasarela de pagos Wompi. Con su autorización, sus datos pueden transmitirse a estos proveedores solo para las finalidades de esta política.</p>
+    <p class="muted" style="font-size:13px">Ley 1581 de 2012, artículo 26; Decreto 1074 de 2015, artículos 2.2.2.25.5.1 y 2.2.2.25.5.2.</p>
     <h2>8. Seguridad y conservación</h2>
     <p>Tomamos medidas razonables para proteger sus datos: acceso solo para el equipo que atiende, contraseñas seguras con verificación en dos pasos y pagos en plataformas certificadas; nunca guardamos datos de tarjetas. Los conservamos el tiempo necesario para la finalidad y lo que exija la ley. <span class="fic">Datos de alergias: se borran después de la visita.</span></p>
-    <h2>Fotografías y voces de personas</h2>
+    <h2>9. Fotografías y voces de personas</h2>
     <p>Publicamos fotos, nombres o testimonios de cocineras, productores, clientes o niños solo con autorización escrita. En el caso de menores de edad, la firma su representante legal. Puede pedirnos retirar una imagen en cualquier momento.</p>
-    <h2>Ubicación de productores</h2>
+    <p class="muted" style="font-size:13px">La imagen y la voz son datos personales (Ley 1581 de 2012, artículo 3); en menores prima su interés superior (artículo 7 y Ley 1098 de 2006).</p>
+    <h2>10. Ubicación de productores</h2>
     <p>En el sitio mostramos la vereda de cada productor, no la ubicación exacta de su finca ni su teléfono, salvo que la persona lo autorice.</p>
-    <h2>9. Cookies</h2>
-    <p>Este sitio usa solo las cookies necesarias para funcionar <span class="fic">y una medición de visitas sin datos personales</span>. Si en el futuro usamos herramientas de publicidad o medición con datos personales, le pediremos su autorización antes de activarlas. Los botones de WhatsApp y de mapas lo llevan a servicios de terceros, que tienen sus propias políticas.</p>
-    <h2>10. Cambios</h2>
-    <p>Si cambiamos esta política, lo publicaremos aquí con su fecha.</p>
+    <h2>11. Cookies y almacenamiento en su navegador</h2>
+    <p>Este sitio usa solo las cookies necesarias para funcionar <span class="fic">y una medición de visitas sin datos personales</span>. Si en el futuro usamos herramientas de publicidad o medición con datos personales, le pediremos su autorización antes de activarlas. Los botones de WhatsApp y de mapas lo llevan a servicios de terceros, que tienen sus propias políticas. Algunas funciones (su pedido o los comentarios de revisión) se guardan solo en su navegador y no llegan a nosotros salvo que usted las envíe.</p>
+    <h2>12. Cambios</h2>
+    <p>Si cambiamos esta política de forma sustancial, se lo informaremos antes de aplicar los cambios y publicaremos aquí la nueva versión con su fecha.</p>
+    <p class="muted" style="font-size:13px">Contenido mínimo de la política: Decreto 1074 de 2015, artículo 2.2.2.25.3.1.</p>
   </div></div>
 </section>
 
@@ -1541,7 +1562,7 @@ label.chk input{width:22px;min-height:22px;margin:2px 0 0;flex:none}
     <h2>Eventos y empresas · Mesa Madre</h2>
     <ul><li>La propuesta formal tiene una vigencia de <span class="fic">15 días</span>.</li><li>Impuestos: los alimentos y bebidas se facturan con impuesto nacional al consumo del 8 %; los talleres, actividades y guianza, con IVA del 19 %. <span class="fic">Por validar con el contador.</span></li><li>La fecha del evento solo queda reservada cuando el cliente aprueba la propuesta y paga el anticipo. <span class="fic">Anticipo del 50 %; el saldo se paga 3 días antes del evento.</span></li><li>Cambios en número de personas: hasta <span class="fic">5 días</span> antes.</li><li>Entregamos factura electrónica.</li></ul>
     <h2>La Despensa · compras en línea</h2>
-    <ul><li>Los precios publicados incluyen impuestos. El valor del domicilio no está incluido y se informa antes de confirmar el pedido.</li><li>Derecho de retracto: en compras a distancia puede retractarse dentro de los 5 días hábiles siguientes a la entrega (Ley 1480 de 2011, artículo 47), salvo en alimentos perecederos y productos hechos a la medida, como anchetas personalizadas.</li><li>Si un producto llega en mal estado, avísenos dentro de las 24 horas siguientes a la entrega con una foto.</li></ul>
+    <ul><li>Los precios publicados incluyen impuestos. El valor del domicilio no está incluido y se informa antes de confirmar el pedido.</li><li>Derecho de retracto: en compras a distancia puede retractarse dentro de los 5 días hábiles siguientes a la entrega (Ley 1480 de 2011, artículo 47; obligaciones del comercio electrónico, artículo 50), salvo en alimentos perecederos y productos hechos a la medida, como anchetas personalizadas.</li><li>Si un producto llega en mal estado, avísenos dentro de las 24 horas siguientes a la entrega con una foto.</li></ul>
     <h2>Pagos</h2>
     <p>Transferencia o efectivo. <span class="fic">Cuando se active el pago en línea, el anticipo se paga con tarjeta o QR a través de Wompi.</span></p>
   </div></div>
@@ -1876,6 +1897,68 @@ const html=`<div class="llegar">
 document.querySelectorAll("[data-llegar]").forEach(el=>el.innerHTML=html);
 document.querySelectorAll("[data-maps]").forEach(a=>a.href=mapsUrl());
 }
+</script>
+
+<div class="cm-shade" id="cmShade" hidden></div>
+<aside class="cm-panel" id="cmPanel" hidden aria-label="Comentarios del boceto">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0" id="cmTitle">Comentarios</h3><button class="btn o" type="button" id="cmClose">Cerrar</button></div>
+  <p class="muted" id="cmWhere" style="margin:0"></p>
+  <form id="cmForm" novalidate>
+    <label for="cmName">Su nombre<input id="cmName" maxlength="60" autocomplete="name"></label>
+    <label for="cmType">Tipo<select id="cmType"><option>Comentario</option><option>Cambiar texto</option><option>Dato a corregir</option><option>Foto o imagen</option><option>Quitar</option><option>Agregar</option></select></label>
+    <label for="cmText">Qué quiere comentar o cambiar<textarea id="cmText" rows="4" maxlength="1000" placeholder="Ej.: el horario correcto es..."></textarea></label>
+    <p class="muted" style="font-size:12.5px;margin:-6px 0 8px"><span id="cmLeft">1000</span> caracteres disponibles. Solo texto; no incluya contraseñas, datos bancarios ni datos personales de clientes.</p>
+    <button class="btn" type="submit" style="width:100%">Guardar comentario</button>
+    <p class="err" id="cmErr" role="alert"></p>
+  </form>
+  <div id="cmList"></div>
+  <div id="cmExport" hidden style="border-top:1.5px solid var(--ink);padding-top:12px">
+    <h4 style="margin:0 0 6px">Enviar a Vástago</h4>
+    <p class="muted" style="font-size:13.5px;margin:0 0 10px">Los comentarios se guardan solo en este navegador. Para que Vástago los reciba, descargue el archivo y envíelo por WhatsApp o correo.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="cmDown">Descargar archivo</button><button class="btn o" type="button" id="cmCopy">Copiar resumen</button></div>
+    <p class="ok" id="cmMsg" hidden></p>
+  </div>
+</aside>
+<script>
+/* ---- Comentarios por bloque: solo en este navegador, solo texto ---- */
+(()=>{
+const KEY="lcdv-comentarios-v1",NKEY="lcdv-comentarios-nombre",MAX=1000,LIMIT=300;
+const $=q=>document.querySelector(q);
+let store=[];try{store=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(store))store=[]}catch(e){store=[]}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const clean=(t,n)=>String(t||"").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u202A-\u202E\u2066-\u2069]/g,"").replace(/<[^>]*>/g,"").trim().slice(0,n);
+const okType=t=>["Comentario","Cambiar texto","Dato a corregir","Foto o imagen","Quitar","Agregar"].includes(t)?t:"Comentario";
+const blocks=[];
+document.querySelectorAll("section[data-v]").forEach(sec=>{let i=0;sec.querySelectorAll(":scope > .band").forEach(b=>{i++;const id=sec.dataset.v+"-"+i;const h=b.querySelector("h1,h2,h3");const label=(h?h.textContent.trim():"Bloque "+i).slice(0,80);
+  b.dataset.cm=id;const pin=document.createElement("button");pin.type="button";pin.className="cm-pin";pin.dataset.cmid=id;pin.setAttribute("aria-label","Comentar: "+label);pin.append("Comentar ");const n=document.createElement("b");pin.append(n);b.prepend(pin);blocks.push({id,view:sec.dataset.v,label,pin:n})})});
+const lab=id=>{const b=blocks.find(x=>x.id==id);return b?b.label:id};
+const counts=()=>{blocks.forEach(b=>{const c=store.filter(x=>x.block==b.id).length;b.pin.textContent=c?String(c):"";b.pin.hidden=!c});$("#cmCount").textContent=store.length};
+let cur=null;
+const el=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
+const render=()=>{const list=$("#cmList");list.replaceChildren();const items=cur?store.filter(x=>x.block==cur):store;
+  if(!items.length)list.append(el("p",cur?"Aún no hay comentarios en este bloque.":"Aún no hay comentarios.","muted"));
+  items.forEach(c=>{const d=el("div",null,"cm-item");const m=el("p",null,"muted");m.style.fontSize="13px";m.textContent=`${c.type} · ${c.name||"Sin nombre"} · ${new Date(c.date).toLocaleString("es-CO")}`+(cur?"":` · ${c.view} › ${c.label}`);d.append(m,el("p",c.text));
+    const del=el("button","Borrar");del.type="button";del.className="btn o";del.style.cssText="min-height:32px;padding:4px 10px;font-size:13px";del.onclick=()=>{store=store.filter(x=>x.id!==c.id);save();counts();render()};d.append(del);list.append(d)});
+  $("#cmExport").hidden=!store.length};
+const open=id=>{cur=id;$("#cmTitle").textContent=id?"Comentar este bloque":"Todos los comentarios";$("#cmWhere").textContent=id?lab(id):`${store.length} comentarios guardados en este navegador`;$("#cmForm").hidden=!id;$("#cmErr").textContent="";$("#cmMsg").hidden=true;
+  try{$("#cmName").value=localStorage.getItem(NKEY)||""}catch(e){}render();$("#cmPanel").hidden=false;$("#cmShade").hidden=false;(id?$("#cmText"):$("#cmClose")).focus()};
+const close=()=>{$("#cmPanel").hidden=true;$("#cmShade").hidden=true};
+$("#cmBtn").addEventListener("click",e=>{const on=document.body.classList.toggle("cm-on");e.currentTarget.setAttribute("aria-pressed",on);e.currentTarget.textContent=on?"Salir de comentarios":"Comentar secciones"});
+$("#cmAll").addEventListener("click",()=>open(null));
+$("#cmClose").addEventListener("click",close);$("#cmShade").addEventListener("click",close);
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&!$("#cmPanel").hidden)close()});
+document.addEventListener("click",e=>{const p=e.target.closest(".cm-pin");if(p){e.preventDefault();open(p.dataset.cmid)}});
+$("#cmText").addEventListener("input",e=>{$("#cmLeft").textContent=MAX-e.target.value.length});
+$("#cmForm").addEventListener("submit",e=>{e.preventDefault();const text=clean($("#cmText").value,MAX),name=clean($("#cmName").value,60);
+  if(text.length<3){$("#cmErr").textContent="Escriba el comentario.";return}
+  if(store.length>=LIMIT){$("#cmErr").textContent="Llegó al máximo de comentarios. Descargue el archivo, envíelo y borre los ya enviados.";return}
+  const b=blocks.find(x=>x.id==cur);store.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),block:cur,view:b?b.view:"",label:b?b.label:"",type:okType($("#cmType").value),text,name,date:new Date().toISOString(),estado:"abierto"});
+  try{localStorage.setItem(NKEY,name)}catch(e){}save();counts();$("#cmText").value="";$("#cmLeft").textContent=MAX;render()});
+const payload=()=>({proyecto:"La Casa de Vero · boceto web",version:"boceto-01",exportado:new Date().toISOString(),total:store.length,comentarios:store.map(c=>({bloque:c.block,pagina:c.view,seccion:c.label,tipo:c.type,texto:c.text,autor:c.name,fecha:c.date,estado:c.estado}))});
+$("#cmDown").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(payload(),null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="comentarios-lacasadevero-"+new Date().toISOString().slice(0,10)+".json";document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);$("#cmMsg").textContent="Archivo descargado. Envíelo a Vástago por WhatsApp o correo.";$("#cmMsg").hidden=false});
+$("#cmCopy").addEventListener("click",async()=>{const t=store.map((c,i)=>`${i+1}. [${c.view} › ${c.label}] ${c.type}: ${c.text} — ${c.name||"Sin nombre"}`).join("\n");try{await navigator.clipboard.writeText(t);$("#cmMsg").textContent="Resumen copiado. Péguelo en WhatsApp o en un correo para Vástago."}catch(e){$("#cmMsg").textContent="No se pudo copiar. Use Descargar archivo."}$("#cmMsg").hidden=false});
+counts();
+})();
 </script>
 </body>
 </html>

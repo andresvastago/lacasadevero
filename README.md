@@ -14,6 +14,24 @@ Boceto para revisión con La Casa de Vero. No es el sitio definitivo.
 - El símbolo ◆ marca datos o textos propuestos por Vástago que La Casa de Vero debe validar o reemplazar antes de publicar.
 - Las notas punteadas "Para validar" explican qué falta confirmar. El botón "Ocultar notas del boceto" las esconde.
 - Los formularios no envían nada: muestran cómo llegaría el mensaje por WhatsApp o cómo se arma la cotización.
+- El sitio no está indexado en buscadores (`noindex`). El posicionamiento empieza con la versión de lanzamiento.
+
+## Comentarios de revisión por bloque
+
+El boceto trae un módulo para que La Casa de Vero comente cada sección, como los comentarios de un documento.
+
+1. Arriba, en la barra del boceto, toque **Comentar secciones**. Cada bloque muestra un botón **Comentar**.
+2. Escriba su nombre, el tipo (comentario, cambiar texto, dato a corregir, foto, quitar o agregar) y el detalle. Máximo 1.000 caracteres por comentario.
+3. **Ver comentarios** muestra todos los comentarios guardados.
+4. Para enviarlos a Vástago: **Descargar archivo** (un archivo .json) o **Copiar resumen**, y se envía por WhatsApp o correo.
+
+Cómo se protege:
+
+- Los comentarios se guardan solo en el navegador de quien comenta. No se envían a ningún servidor ni quedan en este repositorio público.
+- Todo se guarda y se muestra como texto plano: se eliminan etiquetas y caracteres de control, y nunca se ejecuta lo que se escribe.
+- El archivo de comentarios no se sube a este repositorio (bloqueado en `.gitignore`), porque puede contener información de la clienta.
+
+Cómo se usan: Vástago recibe el archivo, prepara un informe con cada comentario, lo evalúa y aplica los cambios solo después de la aprobación de Andrés.
 
 ## Hitos del proyecto
 

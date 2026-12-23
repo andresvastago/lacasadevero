@@ -15,3 +15,5 @@ insumos/
 # Sistema
 .DS_Store
 Thumbs.db
+# Comentarios de revisión: nunca al repositorio público
+comentarios*.json
