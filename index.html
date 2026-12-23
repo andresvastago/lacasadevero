@@ -77,6 +77,12 @@ nav.main a.on{border-color:var(--ink)}
 .cm-shade{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:39}
 .cm-shade[hidden]{display:none}
 .clean .cm-pin{display:none}
+#cmBtn,#cmAll{background:#FEFF62;color:#111;border:1.5px solid #111;font-weight:600}
+#cmBtn[aria-pressed=true]{background:#111;color:#FEFF62}
+.cm-pin{background:#FEFF62}
+.cm-pin b{background:#111;color:#FEFF62}
+#cmPanel .btn:not(.o){background:#FEFF62;color:#111;border-color:#111}
+#cmPanel{border-left:6px solid #FEFF62}
 </style>
 <div class="review">
   <span><b>Boceto 01 · wireframe para revisión</b> · Sin color ni fotos definitivas. ◆ = dato o texto creado por Vástago, a validar con La Casa de Vero.</span>
@@ -159,7 +165,7 @@ nav.main a.on{border-color:var(--ink)}
   <div class="band" style="border-top:0"><div class="wrap">
     <h2>¿Qué está buscando?</h2>
     <nav class="lines" aria-label="Líneas de La Casa de Vero">
-      <a class="line" href="#menu"><span class="want">Quiero comer</span><h3>La Casa de Vero<span class="kind">Restaurante</span></h3><p>Menú de Montaña en cuatro tiempos: entrada, plato fuerte, postre y bebida.</p><p class="key"><span class="lab">Abre todas las semanas</span>Vie, sáb, dom y festivos, 12 m. a 4 p. m.<span class="lab">Precio</span>$100.000 por persona, impuestos incluidos</p><span class="arr" aria-hidden="true">→</span></a>
+      <a class="line" href="#menu"><span class="want">Quiero comer</span><h3>La Casa de Vero<span class="kind">Restaurante</span></h3><p>Menú de Montaña en cuatro tiempos: entrada, plato fuerte, postre y bebida.</p><p class="key"><span class="lab">Abre todas las semanas</span>Jueves, viernes, sábados, domingos y festivos, 12 m. a 4 p. m.<span class="lab">Precio</span>$100.000 por persona, impuestos incluidos</p><span class="arr" aria-hidden="true">→</span></a>
       <a class="line" href="#empresas"><span class="want">Quiero un evento</span><h3>Mesa Madre<span class="kind">Catering y eventos</span></h3><p>Catering, experiencias para equipos y celebraciones, en la casa o en su sede.</p><p class="key"><span class="lab">Cómo se pide</span>Formulario o WhatsApp<span class="lab">Qué recibe</span>Propuesta en PDF y factura</p><span class="arr" aria-hidden="true">→</span></a>
       <a class="line" href="#caminos"><span class="want">Quiero recorrer</span><h3>Los Caminos<span class="kind">Rutas y turismo</span></h3><p>Rutas guiadas por El Carmen de Viboral y el Oriente, con almuerzo en la casa.</p><p class="key"><span class="lab">Duración</span>4 a 6 horas<span class="lab">Precio</span>Desde $160.000 por persona</p><span class="arr" aria-hidden="true">→</span></a>
       <a class="line" href="#fogon"><span class="want">Quiero aprender</span><h3>El Fogón<span class="kind">Talleres</span></h3><p>Talleres de cocina, maíz, cerámica y agroecología para grupos.</p><p class="key"><span class="lab">Grupos</span>Desde 6 personas<span class="lab">Precio</span>Desde $150.000 por persona</p><span class="arr" aria-hidden="true">→</span></a>
@@ -936,7 +942,7 @@ label.chk input{width:22px;min-height:22px;margin:2px 0 0;flex:none}
           <label>Cantidad<div class="qty"><button type="button" id="pdMinus" aria-label="Menos">−</button><output id="pdQ">1</output><button type="button" id="pdPlus" aria-label="Más">+</button></div></label>
         </div>
         <button class="btn" type="button" id="pdAdd" style="width:100%">Agregar al pedido</button>
-        <p class="muted" style="margin-top:10px">Recoja en la casa de jueves a domingo, o reciba en Rionegro y Medellín los jueves.</p>
+        <p class="muted" style="margin-top:10px">Recoja en la casa de jueves a domingo o en los puntos Comfama de Rionegro y Medellín. Domicilio: valor no incluido.</p>
         <div class="kf" id="pdFacts"></div>
       </div>
     </div>
