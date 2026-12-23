@@ -1,82 +1,86 @@
-# La Casa de Vero · Estrategia & sistema digital
+# La Casa de Vero · Boceto web
 
-Sitio del proyecto entre **Vástago Design Studio** y **La Casa de Vero** (El Carmen de Viboral, Antioquia).
+Prototipo navegable (wireframe en blanco y negro) del sitio web de **La Casa de Vero**, El Carmen de Viboral, Antioquia. Proyecto de estrategia y sistema digital de **Vástago Design Studio**.
 
-🔗 **En línea:** [lacasadevero.estudiovastago.com](https://lacasadevero.estudiovastago.com)
+**En línea:** [lacasadevero.estudiovastago.com](https://lacasadevero.estudiovastago.com)
 
 ---
 
-## Qué es
+## Estado
 
-Un sitio de consulta para seguir el proyecto: la propuesta de trabajo y la lista de verificación con todas las tareas, responsables y fechas.
+Boceto para revisión con La Casa de Vero. No es el sitio definitivo.
 
-**Objetivo central:** implementar la infraestructura de marca, venta y automatización de La Casa de Vero en dos etapas.
+- Sin color ni fotografías definitivas: las cajas grises con una X marcan dónde va cada foto real.
+- El símbolo ◆ marca datos o textos propuestos por Vástago que La Casa de Vero debe validar o reemplazar antes de publicar.
+- Las notas punteadas "Para validar" explican qué falta confirmar. El botón "Ocultar notas del boceto" las esconde.
+- Los formularios no envían nada: muestran cómo llegaría el mensaje por WhatsApp o cómo se arma la cotización.
+
+## Hitos del proyecto
 
 | Hito | Fecha |
 |---|---|
-| Página web y página de la ruta en línea | 8 ene 2027 |
-| Sistema de marca y menú | 29 ene 2027 |
-| Entrega final | 24 mar 2027 |
+| Página web y página de la ruta en línea | 8 de enero de 2027 |
+| Sistema de marca y menú | 29 de enero de 2027 |
+| Entrega final | 24 de marzo de 2027 |
+
+## Qué contiene el boceto
+
+| Sección | Qué muestra |
+|---|---|
+| Inicio | Índice de servicios, datos clave, por qué la casa, Verónica Gómez, Diario de Montaña y cómo llegar |
+| Restaurante | Menú de Montaña en cuatro tiempos, temporadas, Menú para degustar y cómo llegar desde el parque |
+| Empresas y eventos | Servicios de Mesa Madre, proceso, formulario y cotización generada con impuestos separados |
+| Rutas | Los Caminos y la página de la ruta "Sabores e historias del territorio" con mapa esquemático |
+| Talleres | El Fogón |
+| Despensa | Tienda con carrito, armador de anchetas con descuento por combo y puntos de recogida |
+| Diario de Montaña | Blog con un artículo completo |
+| Verónica Gómez | Trayectoria, Red de Cocineras Tradicionales, Escuelas Campesinas de Cocina y prensa |
+| Slow Food en la casa | Qué significan bueno, limpio y justo en la práctica |
+| Legales | Aviso de privacidad, tratamiento de datos, condiciones de reserva y términos de uso (borradores para revisión) |
 
 ## Estructura
 
 ```
-├── index.html        Página de inicio: objetivo, fases y enlaces
-├── propuesta/
-│   └── index.html    Propuesta de trabajo 2026 (17 diapositivas)
-├── checklist/
-│   └── index.html    Lista de verificación del proyecto
-├── CNAME             Dominio: lacasadevero.estudiovastago.com
+├── index.html   Boceto web completo (una sola página con navegación interna)
+├── CNAME        Dominio: lacasadevero.estudiovastago.com
 └── README.md
 ```
 
-## Cómo se usa
-
-**Propuesta**
-- `←` `→` o espacio: cambiar de diapositiva.
-- `F`: pantalla completa.
-- `E`: editar textos en vivo. Los cambios se guardan solo en ese navegador.
-- `Ctrl/⌘ + P`: guardar como PDF de 17 páginas.
-- El botón amarillo lleva a cada dato marcado como **[CONFIRMAR]**.
-
-**Lista de verificación**
-- Clic en una tarea para marcarla como hecha.
-- Filtros por responsable: Vástago, La Casa de Vero o Ambos.
-- "Copiar estado" copia el avance para enviarlo por correo o WhatsApp.
-- Las marcas se guardan solo en el navegador de cada persona.
+El archivo es autónomo: estilos y scripts van dentro. Las tipografías (Fraunces e Inter) se cargan desde Google Fonts.
 
 ## Cómo se actualiza
 
-1. Reemplaza el `index.html` de la carpeta que corresponda.
-2. Haz commit en la rama `main`.
-3. GitHub Pages publica en 1–2 minutos. Revisa la pestaña **Actions**.
+1. Reemplaza `index.html`.
+2. Haz commit en la rama `main` con la fecha y el detalle de lo que cambió.
+3. GitHub Pages publica en 1 o 2 minutos. Revisa la pestaña **Actions**.
 4. Abre el sitio con `Ctrl/⌘ + Shift + R` para ver la versión nueva.
 
-Cada archivo es autónomo: lleva dentro estilos, scripts y la tipografía. No hay dependencias ni paso de compilación.
+## Condiciones de uso de este repositorio
 
-## Qué no va en este repositorio
+Este repositorio es **público**. Todo lo que se sube aquí queda a la vista de cualquiera que tenga el enlace. La página lleva la etiqueta `noindex` para no aparecer en buscadores, pero no es privada.
 
-Este repositorio es **público**. Nunca subas aquí:
+Nunca se sube aquí:
 
-- Contratos, actas firmadas ni documentos legales.
-- Facturas, comprobantes de pago ni datos bancarios.
-- Contraseñas, accesos ni claves de servicios (Wompi, Google, n8n, Telegram).
-- Datos personales de clientes de La Casa de Vero.
-- Insumos privados que entregue la clienta.
+- Contratos, propuestas económicas, actas ni documentos legales firmados.
+- Cotizaciones reales, precios negociados con clientes o información comercial de terceros.
+- Facturas, comprobantes de pago, datos bancarios, NIT o RNT reales mientras no estén aprobados para publicación.
+- Contraseñas, accesos o claves de servicios (Wompi, Google, n8n, Telegram, entre otros).
+- Datos personales de clientes, proveedores o cocineras.
+- Insumos privados entregados por La Casa de Vero (cuestionarios, notas de voz, fotos sin autorización).
 
-Estos documentos van en la carpeta privada compartida solo con La Casa de Vero.
+Esos documentos van en la carpeta privada compartida solo con La Casa de Vero.
 
-Las páginas llevan la etiqueta `noindex` para no aparecer en buscadores, pero cualquiera con el enlace puede verlas.
+Antes de cada subida se revisa que el contenido sea apto para estar en público.
 
-## Tipografía
+## Derechos
 
-La interfaz usa **Verna Grotesk** (Vástago Design Studio), incrustada en cada archivo con solo los caracteres del español y del inglés. Es una fuente comercial: no se distribuye por separado ni se reutiliza fuera de este proyecto.
+Los textos, nombres, recetas, fotografías y marcas de La Casa de Vero pertenecen a La Casa de Vero. El diseño, la arquitectura de información y el código del boceto son de Vástago Design Studio, preparados para este proyecto.
 
 ## Contacto
 
 **Vástago Design Studio** · Colombia
-[andres@estudiovastago.com](mailto:andres@estudiovastago.com) · [estudiovastago.com](https://www.estudiovastago.com)
+[estudiovastago.com](https://www.estudiovastago.com)
 
 ---
 
-© 2026 Vástago Design Studio. Contenido del proyecto preparado para La Casa de Vero.
+© 2026 Vástago Design Studio.
