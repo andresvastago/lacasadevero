@@ -1,0 +1,17 @@
+# Nunca subir secretos ni datos privados
+.env
+.env.*
+*.key
+*.pem
+*.p12
+credentials*.json
+*secret*
+# Insumos privados de la clienta
+privado/
+insumos/
+*.docx
+*.xlsx
+*.m4a
+# Sistema
+.DS_Store
+Thumbs.db

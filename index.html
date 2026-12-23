@@ -1,9 +1,21 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CO">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="La Casa de Vero: restaurante de cocina de montaña en El Carmen de Viboral, Antioquia. Menú de Montaña, eventos para empresas, rutas gastronómicas, talleres y despensa de productores locales.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="La Casa de Vero">
+<meta property="og:title" content="La Casa de Vero · Cocina de montaña en El Carmen de Viboral">
+<meta property="og:description" content="Restaurante, eventos para empresas, rutas gastronómicas, talleres y despensa. Parte de la red Slow Food.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "La Casa de Vero", "description": "Cocina de montaña, memoria y territorio en El Carmen de Viboral, Antioquia. Restaurante, eventos para empresas, rutas gastronómicas, talleres y despensa.", "servesCuisine": ["Cocina tradicional antioqueña", "Cocina de montaña"], "priceRange": "$$", "telephone": "+57 312 267 4797", "address": {"@type": "PostalAddress", "streetAddress": "Carrera 26, vereda Campo Alegre", "addressLocality": "El Carmen de Viboral", "addressRegion": "Antioquia", "postalCode": "054030", "addressCountry": "CO"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Thursday", "Friday", "Saturday", "Sunday"], "opens": "12:00", "closes": "16:00"}], "acceptsReservations": "True", "sameAs": ["https://www.instagram.com/lacasadvero/", "https://miami.eater.com/venue/105680/la-casa-de-vero"]}</script>
+
 <title>La Casa de Vero · Boceto web</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,6 +67,7 @@ nav.main a.on{border-color:var(--ink)}
   <span><b>Boceto 01 · wireframe para revisión</b> · Sin color ni fotos definitivas. ◆ = dato o texto creado por Vástago, a validar con La Casa de Vero.</span>
   <button id="noteBtn" type="button">Ocultar notas del boceto</button>
 </div>
+<a href="#" class="skip" onclick="document.getElementById('app').focus();return false;" style="position:absolute;left:-9999px;top:0;background:#111;color:#fff;padding:10px 14px;z-index:99" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Saltar al contenido</a>
 <header>
   <div class="wrap">
     <a class="logo" href="#inicio">La Casa de Vero<small>Cultura de montaña · El Carmen de Viboral</small></a>
@@ -72,7 +85,7 @@ nav.main a.on{border-color:var(--ink)}
   </div>
 </header>
 
-<main id="app">
+<main id="app" tabindex="-1">
 
 <!-- ================= INICIO ================= -->
 <style>
@@ -976,7 +989,7 @@ label.chk input{width:22px;min-height:22px;margin:2px 0 0;flex:none}
 <section data-v="propuesta" hidden>
   <div class="band" style="border-top:0;background:var(--soft)"><div class="wrap">
     <div class="toolbar doc">
-      <div><p class="muted" style="margin:0">Mesa Madre · propuesta generada desde el formulario de empresas</p><h1 style="font-size:clamp(28px,4vw,40px);margin:4px 0 0">Propuesta de servicio</h1></div>
+      <div><p class="muted" style="margin:0">Mesa Madre · propuesta generada desde el formulario de empresas</p><h1 style="font-size:clamp(28px,4vw,40px);margin:4px 0 0">Cotización</h1></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn o" href="#cotizar">Editar datos</a><button class="btn" type="button" id="pPdf">Descargar PDF</button></div>
     </div>
     <div class="doc"><div class="note" id="pPdfNote" hidden><b>En el boceto no se descarga.</b> En el sitio real este botón genera el PDF con la marca, y la misma propuesta llega al correo del cliente. Es la salida del cotizador por nota de voz (fase 9).</div>
@@ -1218,17 +1231,17 @@ label.chk input{width:22px;min-height:22px;margin:2px 0 0;flex:none}
   <div class="band" id="prensa-vero"><div class="wrap">
     <h2>En la prensa</h2>
     <ul class="plist">
-      <li><span class="lab">Eater · 2024 · Estados Unidos</span><a href="https://miami.eater.com/venue/105680/la-casa-de-vero">La Casa de Vero, en «The 26 Essential Restaurants in Medellín, Colombia»</a></li>
-      <li><span class="lab">Vivir en El Poblado · 2026</span><a href="https://vivirenelpoblado.com/cocinando-saberes-y-memoria-con-escuelas-campesinas-de-cocina/">Cocinando saberes y memoria con Escuelas Campesinas de Cocina</a></li>
-      <li><span class="lab">Javeriana Cali · 2025</span><a href="https://www.javerianacali.edu.co/noticias/la-gastronomia-un-puente-que-nos-une-asi-se-vivio-la-segunda-version-de-suro-2025">La gastronomía, un puente que nos une: SURō 2025</a></li>
-      <li><span class="lab">El Espectador · 2025</span><a href="https://www.elespectador.com/gastronomia-y-recetas/con-sazon-paisa-la-cocinera-tradicional-que-preserva-el-sabor-de-sus-raices/">Con sazón paisa: la cocinera tradicional que preserva el sabor de sus raíces</a></li>
-      <li><span class="lab">El Colombiano · 2024</span><a href="https://www.elcolombiano.com/tendencias/carmen-restaurante-15-anos-para-celebrar-en-2024-NB23885585">Carmen Restaurante: 15 años para celebrar en 2024</a></li>
-      <li><span class="lab">La República · 2023</span><a href="https://www.larepublica.co/ocio/cosechando-sabores-llega-a-antioquia-para-promover-la-gastronomia-colombiana-3694922">“Cosechando Sabores” llega a Antioquia para promover la gastronomía colombiana</a></li>
-      <li><span class="lab">Chef &amp; Hotel, Chile · 2023</span><a href="https://chefandhotel.cl/gastronomia/cocina-de-compromiso-social-y-sazon-ancestral/">Cocina de compromiso social y sazón ancestral</a></li>
-      <li><span class="lab">Fine Dining Lovers · 2023</span><a href="https://finedininglovers.com/node/136216">Carmen Angel’s guide to Medellín</a></li>
-      <li><span class="lab">7 Caníbales · 2022</span><a href="https://www.7canibales.com/restaurantes/fogones-medellin/">Los protagonistas de la revelación culinaria de Medellín</a></li>
-      <li><span class="lab">Alcaldía de Cali · 2022</span><a href="https://www.cali.gov.co/turismo/publicaciones/170441/con-musica-del-pacifico-y-muestra-gastronomica-finalizo-el-encuentro-tejiendo-redes-tradiciones-y-saberes-hacia-un-desarrollo-sostenible/">Encuentro de cocineras «Tejiendo redes, tradiciones y saberes»</a></li>
-      <li><span class="lab">Turismo Antioquia</span><a href="https://turismoantioquia.travel/la-casa-de-vero-un-restaurante-imperdible-en-el-carmen-de-viboral/">La Casa de Vero, un imperdible en El Carmen de Viboral</a></li>
+      <li><span class="lab">Eater · 2024 · Estados Unidos</span><a href="https://miami.eater.com/venue/105680/la-casa-de-vero" target="_blank" rel="noopener noreferrer">La Casa de Vero, en «The 26 Essential Restaurants in Medellín, Colombia»</a></li>
+      <li><span class="lab">Vivir en El Poblado · 2026</span><a href="https://vivirenelpoblado.com/cocinando-saberes-y-memoria-con-escuelas-campesinas-de-cocina/" target="_blank" rel="noopener noreferrer">Cocinando saberes y memoria con Escuelas Campesinas de Cocina</a></li>
+      <li><span class="lab">Javeriana Cali · 2025</span><a href="https://www.javerianacali.edu.co/noticias/la-gastronomia-un-puente-que-nos-une-asi-se-vivio-la-segunda-version-de-suro-2025" target="_blank" rel="noopener noreferrer">La gastronomía, un puente que nos une: SURō 2025</a></li>
+      <li><span class="lab">El Espectador · 2025</span><a href="https://www.elespectador.com/gastronomia-y-recetas/con-sazon-paisa-la-cocinera-tradicional-que-preserva-el-sabor-de-sus-raices/" target="_blank" rel="noopener noreferrer">Con sazón paisa: la cocinera tradicional que preserva el sabor de sus raíces</a></li>
+      <li><span class="lab">El Colombiano · 2024</span><a href="https://www.elcolombiano.com/tendencias/carmen-restaurante-15-anos-para-celebrar-en-2024-NB23885585" target="_blank" rel="noopener noreferrer">Carmen Restaurante: 15 años para celebrar en 2024</a></li>
+      <li><span class="lab">La República · 2023</span><a href="https://www.larepublica.co/ocio/cosechando-sabores-llega-a-antioquia-para-promover-la-gastronomia-colombiana-3694922" target="_blank" rel="noopener noreferrer">“Cosechando Sabores” llega a Antioquia para promover la gastronomía colombiana</a></li>
+      <li><span class="lab">Chef &amp; Hotel, Chile · 2023</span><a href="https://chefandhotel.cl/gastronomia/cocina-de-compromiso-social-y-sazon-ancestral/" target="_blank" rel="noopener noreferrer">Cocina de compromiso social y sazón ancestral</a></li>
+      <li><span class="lab">Fine Dining Lovers · 2023</span><a href="https://finedininglovers.com/node/136216" target="_blank" rel="noopener noreferrer">Carmen Angel’s guide to Medellín</a></li>
+      <li><span class="lab">7 Caníbales · 2022</span><a href="https://www.7canibales.com/restaurantes/fogones-medellin/" target="_blank" rel="noopener noreferrer">Los protagonistas de la revelación culinaria de Medellín</a></li>
+      <li><span class="lab">Alcaldía de Cali · 2022</span><a href="https://www.cali.gov.co/turismo/publicaciones/170441/con-musica-del-pacifico-y-muestra-gastronomica-finalizo-el-encuentro-tejiendo-redes-tradiciones-y-saberes-hacia-un-desarrollo-sostenible/" target="_blank" rel="noopener noreferrer">Encuentro de cocineras «Tejiendo redes, tradiciones y saberes»</a></li>
+      <li><span class="lab">Turismo Antioquia</span><a href="https://turismoantioquia.travel/la-casa-de-vero-un-restaurante-imperdible-en-el-carmen-de-viboral/" target="_blank" rel="noopener noreferrer">La Casa de Vero, un imperdible en El Carmen de Viboral</a></li>
     </ul>
     <div class="split" style="margin-top:32px;align-items:start">
       <div>
@@ -1365,11 +1378,11 @@ label.chk input{width:22px;min-height:22px;margin:2px 0 0;flex:none}
 
     <h3 style="margin-top:40px">Fuentes</h3>
     <ul class="src">
-      <li><a href="https://cipotato.org/wp-content/uploads/2014/09/21_final.pdf">Centro Internacional de la Papa · Raíces andinas: arracacha, etnobotánica y producción</a></li>
-      <li><a href="https://www.ecured.cu/Zanahoria_blanca">EcuRed · Zanahoria blanca (arracacha)</a></li>
-      <li><a href="https://dialnet.unirioja.es/descarga/articulo/4986458.pdf">Producción y residuos de arracacha en Boyacá (Dialnet)</a></li>
-      <li><a href="https://www.agronegocios.co/analisis/diego-aristizabal-quintero-2769266/arracacha-ancestral-el-oro-vital-3044075">Agronegocios · Arracacha ancestral, el oro vital</a></li>
-      <li><a href="https://www.redalyc.org/journal/437/43774930013/43774930013.epub">AGROSAVIA · Banco de germoplasma de arracacha, C. I. La Selva, Rionegro</a></li>
+      <li><a href="https://cipotato.org/wp-content/uploads/2014/09/21_final.pdf" target="_blank" rel="noopener noreferrer">Centro Internacional de la Papa · Raíces andinas: arracacha, etnobotánica y producción</a></li>
+      <li><a href="https://www.ecured.cu/Zanahoria_blanca" target="_blank" rel="noopener noreferrer">EcuRed · Zanahoria blanca (arracacha)</a></li>
+      <li><a href="https://dialnet.unirioja.es/descarga/articulo/4986458.pdf" target="_blank" rel="noopener noreferrer">Producción y residuos de arracacha en Boyacá (Dialnet)</a></li>
+      <li><a href="https://www.agronegocios.co/analisis/diego-aristizabal-quintero-2769266/arracacha-ancestral-el-oro-vital-3044075" target="_blank" rel="noopener noreferrer">Agronegocios · Arracacha ancestral, el oro vital</a></li>
+      <li><a href="https://www.redalyc.org/journal/437/43774930013/43774930013.epub" target="_blank" rel="noopener noreferrer">AGROSAVIA · Banco de germoplasma de arracacha, C. I. La Selva, Rionegro</a></li>
     </ul>
     <div class="note"><b>Validar:</b> datos del cultivo (ciclo y forma de siembra) con el productor real; la temporada marcada con ◆. Las cifras nutricionales y de producción vienen de las fuentes citadas.</div>
 
@@ -1503,9 +1516,13 @@ label.chk input{width:22px;min-height:22px;margin:2px 0 0;flex:none}
     <h2>7. Quién más los ve</h2>
     <p>Usamos herramientas de terceros que pueden guardar datos fuera de Colombia: WhatsApp (Meta), Google Workspace y, cuando se active, la pasarela de pagos Wompi. Con su autorización, sus datos pueden transmitirse a estos proveedores solo para las finalidades de esta política.</p>
     <h2>8. Seguridad y conservación</h2>
-    <p>Tomamos medidas razonables para proteger sus datos. Los conservamos el tiempo necesario para la finalidad y lo que exija la ley.</p>
+    <p>Tomamos medidas razonables para proteger sus datos: acceso solo para el equipo que atiende, contraseñas seguras con verificación en dos pasos y pagos en plataformas certificadas; nunca guardamos datos de tarjetas. Los conservamos el tiempo necesario para la finalidad y lo que exija la ley. <span class="fic">Datos de alergias: se borran después de la visita.</span></p>
+    <h2>Fotografías y voces de personas</h2>
+    <p>Publicamos fotos, nombres o testimonios de cocineras, productores, clientes o niños solo con autorización escrita. En el caso de menores de edad, la firma su representante legal. Puede pedirnos retirar una imagen en cualquier momento.</p>
+    <h2>Ubicación de productores</h2>
+    <p>En el sitio mostramos la vereda de cada productor, no la ubicación exacta de su finca ni su teléfono, salvo que la persona lo autorice.</p>
     <h2>9. Cookies</h2>
-    <p>Este sitio usa solo las cookies necesarias para funcionar <span class="fic">y una medición de visitas sin datos personales</span>.</p>
+    <p>Este sitio usa solo las cookies necesarias para funcionar <span class="fic">y una medición de visitas sin datos personales</span>. Si en el futuro usamos herramientas de publicidad o medición con datos personales, le pediremos su autorización antes de activarlas. Los botones de WhatsApp y de mapas lo llevan a servicios de terceros, que tienen sus propias políticas.</p>
     <h2>10. Cambios</h2>
     <p>Si cambiamos esta política, lo publicaremos aquí con su fecha.</p>
   </div></div>
@@ -1523,6 +1540,8 @@ label.chk input{width:22px;min-height:22px;margin:2px 0 0;flex:none}
     <ul><li>Grupo mínimo de 6 personas, salvo que se indique otro.</li><li class="fic">Se aplican las mismas condiciones de cancelación de las rutas.</li></ul>
     <h2>Eventos y empresas · Mesa Madre</h2>
     <ul><li>La propuesta formal tiene una vigencia de <span class="fic">15 días</span>.</li><li>Impuestos: los alimentos y bebidas se facturan con impuesto nacional al consumo del 8 %; los talleres, actividades y guianza, con IVA del 19 %. <span class="fic">Por validar con el contador.</span></li><li>La fecha del evento solo queda reservada cuando el cliente aprueba la propuesta y paga el anticipo. <span class="fic">Anticipo del 50 %; el saldo se paga 3 días antes del evento.</span></li><li>Cambios en número de personas: hasta <span class="fic">5 días</span> antes.</li><li>Entregamos factura electrónica.</li></ul>
+    <h2>La Despensa · compras en línea</h2>
+    <ul><li>Los precios publicados incluyen impuestos. El valor del domicilio no está incluido y se informa antes de confirmar el pedido.</li><li>Derecho de retracto: en compras a distancia puede retractarse dentro de los 5 días hábiles siguientes a la entrega (Ley 1480 de 2011, artículo 47), salvo en alimentos perecederos y productos hechos a la medida, como anchetas personalizadas.</li><li>Si un producto llega en mal estado, avísenos dentro de las 24 horas siguientes a la entrega con una foto.</li></ul>
     <h2>Pagos</h2>
     <p>Transferencia o efectivo. <span class="fic">Cuando se active el pago en línea, el anticipo se paga con tarjeta o QR a través de Wompi.</span></p>
   </div></div>
@@ -1734,6 +1753,8 @@ const show=()=>{
   views.forEach(s=>s.hidden=s!==v);
   document.querySelectorAll("nav.main a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+v.dataset.v));
   $("#nav").classList.remove("open");$("#menuBtn").setAttribute("aria-expanded","false");
+  const h1=v.querySelector("h1");document.title=(h1&&v.dataset.v!="inicio"?h1.textContent.trim()+" · ":"")+"La Casa de Vero · El Carmen de Viboral";
+  const md=document.querySelector('meta[name=description]'),lead=v.querySelector("h1 ~ p:not(.muted)");if(md){md.dataset.d=md.dataset.d||md.content;md.setAttribute("content",lead?lead.textContent.trim().slice(0,155):md.dataset.d)}
   if(anchor)anchor.scrollIntoView();else window.scrollTo(0,0);
 };
 addEventListener("hashchange",show);show();
